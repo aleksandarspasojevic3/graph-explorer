@@ -137,3 +137,18 @@ def test_mixed_types_raise_error_if_any_node_fails():
 def test_invalid_query_raises_error():
     with pytest.raises(InvalidQueryError):
         filter_graph(make_graph(), "age = 25")
+
+
+def test_filter_on_empty_graph_returns_empty_graph():
+    result = filter_graph(Graph(), "age > 20")
+
+    assert result.nodes == []
+    assert result.edges == []
+
+
+def test_value_with_space():
+    graph = Graph()
+    graph.add_node(Node("1", {"city": "Novi Sad"}))
+    graph.add_node(Node("2", {"city": "Beograd"}))
+
+    assert node_ids(filter_graph(graph, "city == novi sad")) == {"1"}

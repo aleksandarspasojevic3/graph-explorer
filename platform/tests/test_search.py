@@ -95,3 +95,28 @@ def test_empty_query_returns_whole_graph():
 
 def test_query_with_only_spaces_returns_whole_graph():
     assert node_ids(search(make_graph(), "   ")) == {"1", "2", "3", "4"}
+
+
+def test_search_on_empty_graph_returns_empty_graph():
+    result = search(Graph(), "Alice")
+
+    assert result.nodes == []
+    assert result.edges == []
+
+
+def test_search_does_not_look_at_node_id():
+    graph = Graph()
+    graph.add_node(Node("42", {"name": "Alice"}))
+
+    assert search(graph, "42").nodes == []
+
+
+def test_search_does_not_look_at_edge_attributes():
+    graph = Graph()
+    alice = Node("1", {"name": "Alice"})
+    tom = Node("2", {"name": "Tom"})
+    graph.add_node(alice)
+    graph.add_node(tom)
+    graph.add_edge(Edge("12", alice, tom, {"relation": "Siblings"}))
+
+    assert search(graph, "Siblings").nodes == []

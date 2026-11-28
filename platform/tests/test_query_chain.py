@@ -116,3 +116,17 @@ def test_invalid_filter_does_not_change_current_graph_or_queries():
 
     assert chain.current is before
     assert chain.queries == [("filter", "age > 20")]
+
+
+def test_chain_with_empty_result_stays_empty_and_reset_works():
+    graph = make_graph()
+    chain = QueryChain(graph)
+
+    chain.apply_filter("age > 100")
+    chain.apply_search("novi")
+
+    assert chain.current.nodes == []
+
+    chain.reset()
+
+    assert chain.current is graph
