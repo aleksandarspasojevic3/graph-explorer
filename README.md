@@ -20,6 +20,18 @@ SOK projekat: platforma za vizualizaciju grafova sa plugin-ovima za ucitavanje i
 | `block_visualizer` | `sok-block-visualizer` | Visualizer plugin za prikaz cvorova kao blokova             |
 | `graph_explorer` | — | Django web aplikacija                                       |
 
+## Kontrolna tacka 1
+
+- Model podrzava usmerene i neusmerene grafove, tipizirane atribute, proveru povezanosti i ciklusa i izdvajanje podgrafa.
+- Pretraga i filtriranje vracaju podgraf. Filter poredi vrednosti prema tipu atributa, a pretraga i filter mogu da se primene uzastopno.
+- Platforma pronalazi izvore i vizuelizatore preko entry point grupa `sok.datasource` i `sok.visualizer`. Komunikacija od ucitavanja grafa do HTML prikaza proverena je testovima sa stub plugin-ovima.
+
+Posle instalacije komponenti, iz korena repozitorijuma i sa aktiviranim virtuelnim okruzenjem, pokrenuti sve testove:
+
+```shell
+pytest
+```
+
 ## Instalacija
 
 Potreban je Python 3.11 ili noviji.
