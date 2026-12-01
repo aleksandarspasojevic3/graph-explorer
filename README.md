@@ -66,10 +66,14 @@ Potreban je Python 3.11 ili noviji.
 
 ## Pokretanje
 
-```shell
-cd graph_explorer
-python manage.py runserver
-```
+| | Windows | Linux / macOS |
+|---|---|---|
+| Pravljenje virtuelnog okruzenja | `python -m venv venv` | `python3 -m venv venv` |
+| Aktivacija virtuelnog okruzenja | `venv\Scripts\activate` | `source venv/bin/activate` |
+| Instalacija paketa | `pip install -r requirements.txt` | `pip install -r requirements.txt` |
+| Testovi (iz korena projekta) | `pytest` | `pytest` |
+| Server | `cd graph_explorer` pa `python manage.py runserver` | `cd graph_explorer` pa `python3 manage.py runserver` |
+| Reinstalacija i pokretanje | `python reinstall.py` | `python3 reinstall.py` |
 
 Aplikacija je dostupna na http://127.0.0.1:8000.
 
