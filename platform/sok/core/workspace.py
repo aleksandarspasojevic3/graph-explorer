@@ -8,11 +8,11 @@ from sok.api import DataSourcePlugin, Graph, GraphError, Plugin, VisualizerPlugi
 _PluginType = TypeVar("_PluginType", bound=Plugin)
 
 
-class GraphServiceError(GraphError):
+class WorkspaceError(GraphError):
     """Graf ili plugin nije dostupan ili izvor ne prihvata prosledjene parametre."""
 
 
-class GraphService:
+class Workspace:
     """Ucitava graf iz izabranog izvora i prosledjuje ga vizuelizatoru."""
 
     def __init__(
@@ -25,7 +25,7 @@ class GraphService:
         :type data_sources: Iterable[DataSourcePlugin]
         :param visualizers: dostupni vizuelizatori
         :type visualizers: Iterable[VisualizerPlugin]
-        :raises GraphServiceError: ako dva plugin-a iste uloge imaju isti identifikator
+        :raises WorkspaceError: ako dva plugin-a iste uloge imaju isti identifikator
         """
         self._data_sources = self._index_plugins(data_sources)
         self._visualizers = self._index_plugins(visualizers)
@@ -41,16 +41,16 @@ class GraphService:
         :type params: object
         :return: ucitani graf
         :rtype: Graph
-        :raises GraphServiceError: ako izvor ne postoji ili odbije parametre
+        :raises WorkspaceError: ako izvor ne postoji ili odbije parametre
         """
         source = self._data_sources.get(source_id)
         if source is None:
-            raise GraphServiceError(f"Izvor podataka '{source_id}' nije pronadjen.")
+            raise WorkspaceError(f"Izvor podataka '{source_id}' nije pronadjen.")
 
         try:
             graph = source.load(**params)
         except (TypeError, ValueError) as error:
-            raise GraphServiceError(f"Izvor podataka '{source_id}' nije ucitao graf: {error}") from error
+            raise WorkspaceError(f"Izvor podataka '{source_id}' nije ucitao graf: {error}") from error
 
         self._graph = graph
         return graph
@@ -61,14 +61,14 @@ class GraphService:
         :type visualizer_id: str
         :return: HTML prikaz poslednjeg uspesno ucitanog grafa
         :rtype: str
-        :raises GraphServiceError: ako vizuelizator ne postoji ili graf nije ucitan
+        :raises WorkspaceError: ako vizuelizator ne postoji ili graf nije ucitan
         """
         visualizer = self._visualizers.get(visualizer_id)
         if visualizer is None:
-            raise GraphServiceError(f"Vizuelizator '{visualizer_id}' nije pronadjen.")
+            raise WorkspaceError(f"Vizuelizator '{visualizer_id}' nije pronadjen.")
 
         if self._graph is None:
-            raise GraphServiceError("Graf nije ucitan. Prvo izaberite izvor podataka.")
+            raise WorkspaceError("Graf nije ucitan. Prvo izaberite izvor podataka.")
 
         return visualizer.visualize(self._graph)
 
@@ -78,6 +78,6 @@ class GraphService:
         for plugin in plugins:
             identifier = plugin.identifier()
             if identifier in indexed:
-                raise GraphServiceError(f"Vise plugin-ova iste uloge ima identifikator '{identifier}'.")
+                raise WorkspaceError(f"Vise plugin-ova iste uloge ima identifikator '{identifier}'.")
             indexed[identifier] = plugin
         return indexed
