@@ -11,7 +11,7 @@ _logger = logging.getLogger(__name__)
 _PluginType = TypeVar("_PluginType", bound=Plugin)
 
 
-class PluginService:
+class PluginRegistry:
     """Ucitava plugin-ove registrovane u Python okruzenju."""
 
     def discover_data_sources(self) -> list[DataSourcePlugin]:
